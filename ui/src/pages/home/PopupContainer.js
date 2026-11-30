@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import AnnouncementPopup from 'components/AnnouncementPopup';
+import { AnnouncementPopup } from 'components';
 import TrackingUtil from 'utils/TrackingUtil';
 
-const PopupContainer = ({ props: popupData }) => {
+const PopupContainer = ({ popupData }) => {
   const [isOpen, setIsOpen] = useState(true);
   const { title, image, description, buttonText, buttonLink } = popupData;
 

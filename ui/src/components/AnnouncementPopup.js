@@ -10,11 +10,14 @@ import {
   ModalContent,
   ModalHeader,
   ModalOverlay,
+  VStack,
 } from './chakra';
 import ReactMarkdown from 'react-markdown';
 import ChakraUIRenderer from 'chakra-ui-markdown-renderer';
 
-const ACTION_BLUE = '#466AE6';
+// Large, bold action labels meet contrast requirements with the site's blue.
+const ACTION_BLUE = '#4A6EEB';
+const ACTION_PRESSED_BLUE = '#3864EB';
 
 const AnnouncementPopup = ({
   isOpen,
@@ -30,7 +33,7 @@ const AnnouncementPopup = ({
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} isCentered scrollBehavior="inside">
-      <ModalOverlay bg="blackAlpha.700" />
+      <ModalOverlay />
       <ModalContent
         aria-label={title ? undefined : 'Announcement'}
         w="fit-content"
@@ -39,7 +42,6 @@ const AnnouncementPopup = ({
         maxH="calc(100% - 2rem)"
         my="4"
         borderRadius="2xl"
-        shadow="2xl"
       >
         <Flex align="flex-start" gap="3" px={{ base: 4, md: 6 }} py="3">
           {title && (
@@ -51,7 +53,6 @@ const AnnouncementPopup = ({
               fontFamily="Manrope, sans-serif"
               fontWeight="bold"
               fontSize={{ base: 'xl', md: '2xl' }}
-              letterSpacing="-0.02em"
               lineHeight="short"
               overflowWrap="anywhere"
             >
@@ -63,74 +64,73 @@ const AnnouncementPopup = ({
             ml="auto"
             boxSize="2.75rem"
             flexShrink="0"
-            borderRadius="full"
-            bg="gray.100"
-            color="gray.700"
-            _hover={{ bg: 'gray.200' }}
           />
         </Flex>
         {(image || description || hasButtons) && (
           <ModalBody px={{ base: 4, md: 6 }} pt="0" pb={{ base: 4, md: 6 }}>
-            {image && (
-              <Image
-                src={image}
-                alt={
-                  title
-                    ? `${title} announcement artwork`
-                    : 'Announcement artwork'
-                }
-                display="block"
-                mx="auto"
-                w="auto"
-                h="auto"
-                maxW="100%"
-                maxH="60vh"
-                sx={{ '@supports (height: 1dvh)': { maxHeight: '60dvh' } }}
-                objectFit="contain"
-              />
-            )}
-            {description && (
-              <Box mt={image ? 4 : 0} color="gray.700" overflowWrap="anywhere">
-                <ReactMarkdown components={ChakraUIRenderer()} skipHtml>
-                  {description}
-                </ReactMarkdown>
-              </Box>
-            )}
-            {hasButtons && (
-              <Flex mt={image || description ? 4 : 0} gap="2" wrap="wrap">
-                {buttonTexts.map((buttonText, index) => (
-                  <Button
-                    key={index}
-                    as={Link}
-                    href={buttonLinks?.[index] || undefined}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    id={trackingId}
-                    variant="outline"
-                    borderColor={ACTION_BLUE}
-                    color={ACTION_BLUE}
-                    bgColor="transparent"
-                    borderRadius="full"
-                    fontFamily="Manrope, sans-serif"
-                    fontWeight="bold"
-                    minH="2.75rem"
-                    h="auto"
-                    maxW="100%"
-                    py="2"
-                    whiteSpace="normal"
-                    overflowWrap="anywhere"
-                    _hover={{
-                      bgColor: ACTION_BLUE,
-                      color: 'white',
-                      textDecoration: 'none',
-                    }}
-                    _active={{ bgColor: 'blue.700', color: 'white' }}
-                  >
-                    {buttonText}
-                  </Button>
-                ))}
-              </Flex>
-            )}
+            <VStack spacing="4" align="stretch">
+              {image && (
+                <Image
+                  src={image}
+                  alt={
+                    title
+                      ? `${title} announcement artwork`
+                      : 'Announcement artwork'
+                  }
+                  display="block"
+                  alignSelf="center"
+                  maxW="100%"
+                  maxH="60vh"
+                  sx={{ '@supports (height: 1dvh)': { maxHeight: '60dvh' } }}
+                />
+              )}
+              {description && (
+                <Box color="gray.700" overflowWrap="anywhere">
+                  <ReactMarkdown components={ChakraUIRenderer()} skipHtml>
+                    {description}
+                  </ReactMarkdown>
+                </Box>
+              )}
+              {hasButtons && (
+                <Flex gap="2" wrap="wrap">
+                  {buttonTexts.map((buttonText, index) => (
+                    <Button
+                      key={index}
+                      as={Link}
+                      href={buttonLinks?.[index] || undefined}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      id={
+                        trackingId && index > 0
+                          ? `${trackingId}-${index + 1}`
+                          : trackingId
+                      }
+                      variant="outline"
+                      borderColor={ACTION_BLUE}
+                      color={ACTION_BLUE}
+                      borderRadius="full"
+                      fontFamily="Manrope, sans-serif"
+                      fontSize="1.1875rem"
+                      fontWeight="bold"
+                      minH="2.75rem"
+                      h="auto"
+                      maxW="100%"
+                      py="2"
+                      whiteSpace="normal"
+                      overflowWrap="anywhere"
+                      _hover={{
+                        bgColor: ACTION_BLUE,
+                        color: 'white',
+                        textDecoration: 'none',
+                      }}
+                      _active={{ bgColor: ACTION_PRESSED_BLUE, color: 'white' }}
+                    >
+                      {buttonText}
+                    </Button>
+                  ))}
+                </Flex>
+              )}
+            </VStack>
           </ModalBody>
         )}
       </ModalContent>

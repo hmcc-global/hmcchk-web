@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { customAxios as axios } from 'utils/customAxios';
 import {
+  AnnouncementPopup,
   Container,
   Heading,
   Stack,
@@ -17,7 +18,6 @@ import {
 } from 'components';
 import { useForm } from 'react-hook-form';
 import PopUpGrid from './PopUpGrid';
-import PopupContainer from './PopupContainer';
 import FileUpload from 'components/FileUpload';
 
 export default function AdminPopUpContainer(props) {
@@ -319,16 +319,14 @@ export default function AdminPopUpContainer(props) {
           <PopUpGrid popUps={popUps} setSelected={setSelected} />
         </Box>
       </Stack>
-      <PopupContainer
-        popupData={{
-          title,
-          description: desc,
-          imageLink: image,
-          buttonTexts: buttonTexts ? buttonTexts.split(',') : [],
-          buttonLinks: buttonLinks ? buttonLinks.split(',') : [],
-        }}
-        isPreviewing={isPreviewing}
-        setIsPreviewing={setIsPreviewing}
+      <AnnouncementPopup
+        isOpen={isPreviewing}
+        onClose={() => setIsPreviewing(false)}
+        title={title}
+        description={desc}
+        image={image}
+        buttonTexts={buttonTexts ? buttonTexts.split(',') : []}
+        buttonLinks={buttonLinks ? buttonLinks.split(',') : []}
       />
     </Container>
   );
