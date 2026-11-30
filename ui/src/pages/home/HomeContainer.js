@@ -48,7 +48,7 @@ const HomeContainer = (props) => {
       {isMobile ? <ChurchThemeSectionMobile /> : <ChurchThemeSection /> }
       <ExperienceBiblicalCommunity />
 
-      {popup.flag && <PopupContainer props={popup} />}
+      {popup.flag && <PopupContainer popupData={popup} />}
     </Flex>
   );
 };
