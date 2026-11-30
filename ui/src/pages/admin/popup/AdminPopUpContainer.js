@@ -304,7 +304,13 @@ export default function AdminPopUpContainer(props) {
             <Button colorScheme="red" w="full" mt={5} onClick={resetHandler}>
               RESET
             </Button>
-            <Button colorScheme="blue" w="full" mt={5} onClick={previewHandler}>
+            <Button
+              type="button"
+              colorScheme="blue"
+              w="full"
+              mt={5}
+              onClick={previewHandler}
+            >
               PREVIEW
             </Button>
           </form>
@@ -313,13 +319,17 @@ export default function AdminPopUpContainer(props) {
           <PopUpGrid popUps={popUps} setSelected={setSelected} />
         </Box>
       </Stack>
-      {selected && (
-        <PopupContainer
-          popupData={selected}
-          isPreviewing={isPreviewing}
-          setIsPreviewing={setIsPreviewing}
-        />
-      )}
+      <PopupContainer
+        popupData={{
+          title,
+          description: desc,
+          imageLink: image,
+          buttonTexts: buttonTexts ? buttonTexts.split(',') : [],
+          buttonLinks: buttonLinks ? buttonLinks.split(',') : [],
+        }}
+        isPreviewing={isPreviewing}
+        setIsPreviewing={setIsPreviewing}
+      />
     </Container>
   );
 }
