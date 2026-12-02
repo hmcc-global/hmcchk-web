@@ -121,7 +121,7 @@ const CompleteUserProfileContainer = (props) => {
       console.log(err);
       toast({
         description:
-          'Something went wrong, please try again and check if the information has been properly filled. If the error persists, please contact please contact hk@hmccglobal.org.',
+          'Something went wrong, please try again and check if the information has been properly filled. If the error persists, please contact hk@hmccglobal.org.',
         status: 'error',
         duration: 8000,
         isClosable: true,
@@ -408,17 +408,17 @@ const CompleteUserProfileContainer = (props) => {
                         </Text>
                       </FormLabel>
                       <Input
-                        type="number"
+                        type="tel"
                         size="sm"
                         borderRadius="5"
                         {...registerA('phoneNumber', {
                           required: 'Please enter your phone number',
                           pattern: {
-                            value: /^[0-9]+$/,
-                            message: 'Numbers only, no spaces or symbols',
+                            value: /^\+?[0-9]+$/,
+                            message: 'Numbers only, with an optional + at the start',
                           },
                         })}
-                        placeholder="Numbers only"
+                        placeholder="e.g. +85291234567"
                       />
                       <FormErrorMessage>
                         {errorsA.phoneNumber?.message}
@@ -1131,6 +1131,7 @@ const CompleteUserProfileContainer = (props) => {
                       onClick={() => {
                         setTabIndex(1);
                       }}
+                      isDisabled={isReviewSubmitting}
                     >
                       Previous Page
                     </Button>

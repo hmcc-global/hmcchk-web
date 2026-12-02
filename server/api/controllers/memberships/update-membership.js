@@ -50,7 +50,12 @@ module.exports = {
           _id: membershipId,
           isDeleted: false,
         }).set(toUpdate);
-        if (data !== null) {
+        if (data) {
+          if (data.recognitionDate) {
+            await User.updateOne({ id: data.userId, isDeleted: false }).set({
+              isMember: true,
+            });
+          }
           return exits.success(data);
         }
         return exits.invalid();

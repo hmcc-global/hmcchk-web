@@ -135,6 +135,10 @@ module.exports.policies = {
   // LeadershipTeam
   'leadershipTeam/*': ['isLoggedIn', 'aboveAdmin'],
 
+  // Baptism and Membership
+  'baptisms/update-baptism': ['isLoggedIn', 'aboveAdmin'],
+  'memberships/update-membership': ['isLoggedIn', 'aboveAdmin'],
+
   // Users
   'users/reset': ['isLoggedIn', 'aboveAdmin'],
   'users/parse-user-query': ['isLoggedIn', 'aboveAdmin'],

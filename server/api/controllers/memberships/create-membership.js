@@ -1,3 +1,5 @@
+const adminAccessTypes = ['admin', 'stewardship'];
+
 module.exports = {
   friendlyName: 'Create memberships',
 
@@ -27,6 +29,10 @@ module.exports = {
     success: {
       description: 'Membership record created successfully',
     },
+    forbidden: {
+      statusCode: 403,
+      description: 'Not allowed to create a membership record for this user',
+    },
   },
 
   fn: async function (
@@ -39,6 +45,14 @@ module.exports = {
     },
     exits
   ) {
+    const isAdmin = adminAccessTypes.includes(this.req.user.accessType);
+    if (!isAdmin && userId !== this.req.user.id) {
+      sails.log.warn(
+        `create-membership forbidden: ${this.req.user.id} -> ${userId}`
+      );
+      return exits.forbidden();
+    }
+
     try {
       const newMembership = await Membership.create({
         officialName,
@@ -49,7 +63,7 @@ module.exports = {
       }).fetch();
 
       // update user if member
-      if (recognitionDate !== null) {
+      if (recognitionDate) {
         await User.updateOne({ id: userId, isDeleted: false }).set({
           isMember: true,
         });
