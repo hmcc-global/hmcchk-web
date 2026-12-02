@@ -54,22 +54,28 @@ module.exports = {
     }
 
     try {
-      const newMembership = await Membership.create({
+      const values = {
         officialName,
-        userId,
         classAttendance,
         recognitionDate,
         recommitmentDate,
-      }).fetch();
+      };
+
+      // userId is unique, so a retry after a signup that failed halfway must
+      // update the existing record.
+      let membership = await Membership.updateOne({ userId }).set(values);
+      if (!membership) {
+        membership = await Membership.create({ userId, ...values }).fetch();
+      }
 
       // update user if member
-      if (recognitionDate) {
+      if (membership.recognitionDate) {
         await User.updateOne({ id: userId, isDeleted: false }).set({
           isMember: true,
         });
       }
 
-      return exits.success(newMembership);
+      return exits.success(membership);
     } catch (err) {
       sails.log.error(err);
       return exits.error(err);
