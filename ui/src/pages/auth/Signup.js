@@ -377,7 +377,6 @@ const Signup = (props) => {
                 <Input
                   id="phoneNumber"
                   type="tel"
-                  name="password"
                   placeholder="Phone Number"
                   style={inputBox}
                   h={['40px', '40px', '60px', '60px']}
