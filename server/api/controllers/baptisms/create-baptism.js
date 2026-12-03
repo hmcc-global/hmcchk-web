@@ -1,3 +1,5 @@
+const adminAccessTypes = ['admin', 'stewardship'];
+
 module.exports = {
   friendlyName: 'Create baptisms',
 
@@ -27,29 +29,47 @@ module.exports = {
     success: {
       description: 'Baptism record created successfully',
     },
+    forbidden: {
+      statusCode: 403,
+      description: 'Not allowed to create a baptism record for this user',
+    },
   },
 
   fn: async function (
     { officialName, userId, classAttendance, baptismDate, baptismPlace },
     exits
   ) {
+    const isAdmin = adminAccessTypes.includes(this.req.user.accessType);
+    if (!isAdmin && userId !== this.req.user.id) {
+      sails.log.warn(
+        `create-baptism forbidden: ${this.req.user.id} -> ${userId}`
+      );
+      return exits.forbidden();
+    }
+
     try {
-      const newBaptism = await Baptism.create({
+      const values = {
         officialName,
-        userId,
         classAttendance,
         baptismDate,
         baptismPlace,
-      }).fetch();
+      };
+
+      // userId is unique, so a retry after a signup that failed halfway must
+      // update the existing record.
+      let baptism = await Baptism.updateOne({ userId }).set(values);
+      if (!baptism) {
+        baptism = await Baptism.create({ userId, ...values }).fetch();
+      }
 
       // update user if baptised
-      if (baptismDate !== null && baptismPlace !== '') {
+      if (baptism.baptismDate) {
         await User.updateOne({ id: userId, isDeleted: false }).set({
           isBaptised: true,
         });
       }
 
-      return exits.success(newBaptism);
+      return exits.success(baptism);
     } catch (err) {
       sails.log.error(err);
       return exits.error(err);
