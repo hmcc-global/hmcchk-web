@@ -54,6 +54,7 @@ import DynamicSEO from './seo/DynamicSEO';
 const MainContainer = () => {
   const location = useLocation();
   const churchSchema = generateChurchSchema(location.pathname);
+  const isAdminPath = location.pathname.includes('/admin');
   return (
     <chakra.main
       maxH="100%"
@@ -63,7 +64,7 @@ const MainContainer = () => {
       id="main-container"
       overflowX="hidden"
       // Added to allow the navbar to overlay the container with minimal offset
-      mt="7vh"
+      mt={isAdminPath ? { base: 0, md: '7vh' } : '7vh'}
       mb={['6vh', '6vh', 0, 0]}
     >
       <DynamicSEO />

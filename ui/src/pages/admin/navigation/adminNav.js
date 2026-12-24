@@ -1,6 +1,7 @@
 import {
   FiAlertCircle,
   FiBell,
+  FiCalendar,
   FiDollarSign,
   FiFeather,
   FiFileText,
@@ -8,40 +9,24 @@ import {
   FiMonitor,
   FiShield,
   FiUsers,
-  FiVolume2,
 } from 'react-icons/fi';
 import { LuFilePen } from 'react-icons/lu';
 
 export const ADMIN_FONT = 'Manrope, sans-serif';
 
 export const adminShellColors = {
-  ink: '#14171c',
+  ink: '#1A365D',
   muted: '#3e4a5c',
   line: '#e3e6ec',
-  wash: '#f4f6f8',
-  page: '#f5f9ff',
-  blue: '#17356b',
-  blueLight: '#24508f',
-  blueSoft: '#e7eef8',
-  cardHover: '#d4e3f6',
+  wash: '#F6FAFF',
+  page: '#F6FAFF',
+  blue: '#4A6EEB',
+  blueLight: '#4A6EEB',
+  blueSoft: '#DFE7FF',
+  cardHover: '#DFE7FF',
   paper: '#ffffff',
   shadow: '0 8px 24px rgba(20, 23, 28, 0.08)',
   overlay: 'rgba(20, 23, 28, 0.28)',
-};
-
-export const adminFocusRing = {
-  '&:focus': {
-    outline: 'none',
-    boxShadow: 'none',
-  },
-  '&:focus-visible': {
-    outline: `2px solid ${adminShellColors.blue}`,
-    outlineOffset: '2px',
-  },
-};
-
-export const suppressAdminMouseFocus = (event) => {
-  event.preventDefault();
 };
 
 export const adminNavGroups = [
@@ -63,7 +48,7 @@ export const adminNavGroups = [
         id: 'announcements',
         name: 'Announcements',
         path: '/admin/announcements',
-        icon: FiVolume2,
+        icon: FiCalendar,
         job: 'Manage announcements on the website and in the presiding PPT',
       },
       {
@@ -104,18 +89,21 @@ export const adminNavGroups = [
         name: 'Follow up',
         path: '/admin/followUp',
         icon: FiAlertCircle,
+        job: 'Follow up with people after baptism',
       },
       {
         id: 'leadership',
         name: 'Leadership teams',
         path: '/admin/leadership-team',
         icon: FiShield,
+        job: 'Update the leadership teams shown on the website',
       },
       {
         id: 'users',
         name: 'Users',
         path: '/admin/users',
         icon: FiUsers,
+        job: 'Find members and update their details',
       },
     ],
   },
@@ -127,12 +115,14 @@ export const adminNavGroups = [
         name: 'Fundraise',
         path: '/admin/fundraise',
         icon: FiDollarSign,
+        job: 'Manage fundraising campaigns',
       },
       {
         id: 'testimony',
         name: 'Testimony',
         path: '/admin/testimony',
         icon: FiFeather,
+        job: 'Review testimonies and publish them on the website',
       },
     ],
   },
@@ -146,6 +136,14 @@ export const isAdminNavItemActive = (pathname, path) => {
       pathname === '/admin/' ||
       pathname === '/admin/home' ||
       pathname === '/admin/home/'
+    );
+  }
+  if (path === '/admin/forms') {
+    return (
+      pathname === '/admin/forms' ||
+      pathname.startsWith('/admin/forms/') ||
+      pathname === '/admin/formViewer' ||
+      pathname.startsWith('/admin/formViewer/')
     );
   }
   return pathname === path || pathname.startsWith(`${path}/`);

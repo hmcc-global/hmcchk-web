@@ -1,15 +1,12 @@
 import {
   Box,
-  Drawer,
-  DrawerCloseButton,
-  DrawerContent,
-  DrawerOverlay,
   Flex,
   Icon,
   IconButton,
   Link,
   Text,
   useDisclosure,
+  useMediaQuery,
   usePrefersReducedMotion,
 } from 'components';
 import { FiChevronLeft, FiChevronRight, FiMenu, FiX } from 'react-icons/fi';
@@ -17,11 +14,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
 import {
   ADMIN_FONT,
-  adminFocusRing,
   adminNavGroups,
   adminShellColors,
   isAdminNavItemActive,
-  suppressAdminMouseFocus,
 } from './adminNav';
 
 const WIDE_ADMIN_QUERY = '(min-width: 1280px)';
@@ -29,23 +24,7 @@ const SIDEBAR_WIDTH = '248px';
 const RAIL_WIDTH = '72px';
 const SIDEBAR_EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
 
-const useIsWideAdmin = () => {
-  const [isWide, setIsWide] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return window.matchMedia(WIDE_ADMIN_QUERY).matches;
-  });
-
-  useEffect(() => {
-    const query = window.matchMedia(WIDE_ADMIN_QUERY);
-    const handleChange = () => {
-      setIsWide(query.matches);
-    };
-    query.addEventListener('change', handleChange);
-    return () => query.removeEventListener('change', handleChange);
-  }, []);
-
-  return isWide;
-};
+let adminSidebarCollapsed = false;
 
 const NavGroups = (props) => {
   const { isCollapsed, onNavigate, pathname } = props;
@@ -97,9 +76,6 @@ const NavGroups = (props) => {
                   : adminShellColors.wash,
                 color: isActive ? adminShellColors.blue : adminShellColors.ink,
               }}
-              _focus={{ boxShadow: 'none', outline: 'none' }}
-              sx={adminFocusRing}
-              onMouseDown={suppressAdminMouseFocus}
               onClick={onNavigate}
             >
               {item.icon && (
@@ -122,7 +98,15 @@ const SidebarPanel = (props) => {
     typeof user?.fullName === 'string' ? user.fullName.trim() : '';
 
   return (
-    <Flex direction="column" flex="1" minH="0" overflowY="auto">
+    <Flex
+      direction="column"
+      flex="1"
+      minH="0"
+      minW="0"
+      overflowY="auto"
+      px="6px"
+      py="4px"
+    >
       <Flex
         align="center"
         gap="8px"
@@ -171,8 +155,6 @@ const SidebarPanel = (props) => {
             borderRadius="8px"
             color={adminShellColors.muted}
             _hover={{ bg: adminShellColors.wash, color: adminShellColors.ink }}
-            _focus={{ boxShadow: 'none', outline: 'none' }}
-            sx={adminFocusRing}
           />
         )}
       </Flex>
@@ -189,10 +171,14 @@ const SidebarPanel = (props) => {
           px="10px"
           pt="16px"
           pb="4px"
+          minW="0"
+          w="100%"
           fontFamily={ADMIN_FONT}
           fontSize="13px"
           fontWeight="600"
           color={adminShellColors.ink}
+          noOfLines={1}
+          title={`Signed in as ${signedInName}`}
         >
           Signed in as {signedInName}
         </Text>
@@ -203,18 +189,48 @@ const SidebarPanel = (props) => {
 
 const SidebarWithHeader = (props) => {
   const { children, user } = props;
-  const isWide = useIsWideAdmin();
+  const [isWide] = useMediaQuery(WIDE_ADMIN_QUERY);
   const prefersReducedMotion = usePrefersReducedMotion();
   const { isOpen, onOpen, onClose } = useDisclosure();
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(adminSidebarCollapsed);
   const menuButtonRef = useRef(null);
+  const closeButtonRef = useRef(null);
 
   useEffect(() => {
     if (isWide && isOpen) onClose();
   }, [isWide, isOpen, onClose]);
 
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose();
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
+
+  const handleCloseMenu = () => {
+    onClose();
+    menuButtonRef.current?.focus();
+  };
+
   const handleToggleCollapse = () => {
-    setIsCollapsed((collapsed) => !collapsed);
+    setIsCollapsed((collapsed) => {
+      adminSidebarCollapsed = !collapsed;
+      return !collapsed;
+    });
   };
 
   const sidebarTransition = prefersReducedMotion
@@ -223,6 +239,7 @@ const SidebarWithHeader = (props) => {
 
   return (
     <Flex
+      className="admin-shell"
       position="relative"
       direction={isWide ? 'row' : 'column'}
       align="stretch"
@@ -233,24 +250,6 @@ const SidebarWithHeader = (props) => {
       fontFamily={ADMIN_FONT}
       color={adminShellColors.ink}
     >
-      <Box
-        as="a"
-        href="#admin-main"
-        position="absolute"
-        left="16px"
-        top="-40px"
-        zIndex="2"
-        bg={adminShellColors.paper}
-        color={adminShellColors.blue}
-        px="12px"
-        py="8px"
-        borderRadius="8px"
-        fontFamily={ADMIN_FONT}
-        fontWeight="600"
-        _focus={{ top: '12px' }}
-      >
-        Skip to content
-      </Box>
       {isWide ? (
         <Flex
           direction="column"
@@ -265,7 +264,7 @@ const SidebarWithHeader = (props) => {
           borderRadius="16px"
           boxShadow={adminShellColors.shadow}
           transition={sidebarTransition}
-          overflow="hidden"
+          overflow="visible"
         >
           <Box
             display="flex"
@@ -294,7 +293,7 @@ const SidebarWithHeader = (props) => {
               aria-expanded={isOpen}
               aria-controls="admin-sidebar"
               icon={<Icon as={isOpen ? FiX : FiMenu} boxSize="18px" />}
-              onClick={isOpen ? onClose : onOpen}
+              onClick={isOpen ? handleCloseMenu : onOpen}
               variant="outline"
               borderColor={adminShellColors.line}
               bg={adminShellColors.paper}
@@ -304,8 +303,6 @@ const SidebarWithHeader = (props) => {
               h="40px"
               minW="40px"
               _hover={{ bg: adminShellColors.wash }}
-              _focus={{ boxShadow: 'none', outline: 'none' }}
-              sx={adminFocusRing}
             />
             <Flex align="center" gap="8px">
               <Text
@@ -327,51 +324,75 @@ const SidebarWithHeader = (props) => {
               </Text>
             </Flex>
           </Flex>
-          {/* Drop the drawer on close. Its exit animation never finishes, so the invisible layer and the scroll lock stay put. */}
-          {isOpen && (
-            <Drawer
-              isOpen
-              placement="left"
-              onClose={onClose}
-              finalFocusRef={menuButtonRef}
+          <Box
+            className="admin-shell"
+            display={isOpen ? 'block' : 'none'}
+            position="fixed"
+            top="0"
+            right="0"
+            bottom="0"
+            left="0"
+            zIndex="20"
+          >
+            <Box
+              position="absolute"
+              top="0"
+              right="0"
+              bottom="0"
+              left="0"
+              bg={adminShellColors.overlay}
+              onClick={handleCloseMenu}
+            />
+            <Flex
+              role="dialog"
+              aria-modal="true"
+              aria-label="Admin navigation"
+              direction="column"
+              position="absolute"
+              top="0"
+              left="0"
+              h="100%"
+              w={SIDEBAR_WIDTH}
+              maxW={SIDEBAR_WIDTH}
+              bg={adminShellColors.paper}
             >
-              <DrawerOverlay bg={adminShellColors.overlay} />
-              <DrawerContent
-                aria-label="Admin navigation"
-                w={SIDEBAR_WIDTH}
-                maxW={SIDEBAR_WIDTH}
-                bg={adminShellColors.paper}
+              <IconButton
+                ref={closeButtonRef}
+                aria-label="Close"
+                icon={<Icon as={FiX} boxSize="18px" />}
+                onClick={handleCloseMenu}
+                variant="ghost"
+                position="absolute"
+                top="8px"
+                right="8px"
+                minW="32px"
+                w="32px"
+                h="32px"
+                borderRadius="8px"
+                color={adminShellColors.muted}
+                _hover={{
+                  bg: adminShellColors.wash,
+                  color: adminShellColors.ink,
+                }}
+              />
+              <Box
+                display="flex"
+                flexDirection="column"
+                h="100%"
+                minH="0"
+                px="14px"
+                pt="48px"
+                pb="16px"
               >
-                <DrawerCloseButton
-                  color={adminShellColors.muted}
-                  borderRadius="8px"
-                  _hover={{
-                    bg: adminShellColors.wash,
-                    color: adminShellColors.ink,
-                  }}
-                  _focus={{ boxShadow: 'none', outline: 'none' }}
-                  sx={adminFocusRing}
-                  onMouseDown={suppressAdminMouseFocus}
+                <SidebarPanel
+                  isCollapsed={false}
+                  showCollapse={false}
+                  onNavigate={handleCloseMenu}
+                  user={user}
                 />
-                <Box
-                  display="flex"
-                  flexDirection="column"
-                  h="100%"
-                  minH="0"
-                  px="14px"
-                  pt="48px"
-                  pb="16px"
-                >
-                  <SidebarPanel
-                    isCollapsed={false}
-                    showCollapse={false}
-                    onNavigate={onClose}
-                    user={user}
-                  />
-                </Box>
-              </DrawerContent>
-            </Drawer>
-          )}
+              </Box>
+            </Flex>
+          </Box>
         </>
       )}
       <Box
