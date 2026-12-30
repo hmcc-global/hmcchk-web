@@ -31,7 +31,10 @@ code {
 }
 
 /* Chakra v1 has no :focus-visible support - give the events filter bar a flat, visible keyboard-focus outline */
-.events-filter button:focus-visible {
+.events-filter button:focus-visible,
+.admin-shell:focus-visible,
+.admin-shell a:focus-visible,
+.admin-shell button:focus-visible {
   outline: 2px solid rgba(74, 110, 235, 0.6);
   outline-offset: 2px;
   box-shadow: none;
