@@ -1,4 +1,18 @@
 /* eslint-disable linebreak-style */
+const adminAccessTypes = ['admin', 'stewardship'];
+const selfEditableFields = [
+  'fullName',
+  'phoneNumber',
+  'birthday',
+  'countryOfOrigin',
+  'address',
+  'campus',
+  'lifestage',
+  'lifeGroup',
+  'ministryTeam',
+  'hasFilledProfileForm',
+];
+
 module.exports = {
   friendlyName: 'Update users',
 
@@ -28,12 +42,37 @@ module.exports = {
       statusCode: 409,
       description: 'The userId is invalid',
     },
+
+    forbidden: {
+      statusCode: 403,
+      description: 'Not allowed to update this user',
+    },
   },
 
   fn: async function ({ params }, exits) {
     const modelName = 'user';
     const { id: userId, ...toUpdate } = params;
     if (userId) {
+      const isAdmin = adminAccessTypes.includes(this.req.user.accessType);
+      if (!isAdmin && userId !== this.req.user.id) {
+        sails.log.warn(
+          `update-user forbidden: ${this.req.user.id} -> ${userId}`
+        );
+        return exits.forbidden();
+      }
+
+      // Only the baptism and membership endpoints may change these flags
+      delete toUpdate.isBaptised;
+      delete toUpdate.isMember;
+
+      if (!isAdmin) {
+        for (const key of Object.keys(toUpdate)) {
+          if (!selfEditableFields.includes(key)) {
+            delete toUpdate[key];
+          }
+        }
+      }
+
       try {
         const data = await User.updateOne({
           _id: userId,

@@ -376,8 +376,7 @@ const Signup = (props) => {
                 <Text>Phone Number</Text>
                 <Input
                   id="phoneNumber"
-                  type="number"
-                  name="password"
+                  type="tel"
                   placeholder="Phone Number"
                   style={inputBox}
                   h={['40px', '40px', '60px', '60px']}
@@ -386,6 +385,10 @@ const Signup = (props) => {
                     maxLength: {
                       value: 16,
                       message: 'Phone number too long',
+                    },
+                    pattern: {
+                      value: /^\+?[0-9]+$/,
+                      message: 'Numbers only, with an optional + at the start',
                     },
                   })}
                 />
