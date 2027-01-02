@@ -1,3 +1,5 @@
+import Lesson from './Lesson';
+import LESSONS from './odf2027Lessons';
 import './odf2027.css';
 
 const scrollToScene = (id) =>
@@ -88,6 +90,10 @@ const Odf2027Page = () => {
             </div>
           </section>
         </div>
+
+        {LESSONS.map((lesson) => (
+          <Lesson lesson={lesson} key={lesson.id} />
+        ))}
       </div>
     </div>
   );

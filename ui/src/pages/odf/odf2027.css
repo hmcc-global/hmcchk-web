@@ -265,6 +265,71 @@
   p {
     margin: 1em 0;
   }
+  .calendar svg,
+  .illustration {
+    width: 100%;
+    margin: auto auto 2em;
+  }
+  .illustration {
+    max-width: calc(16 * var(--rem));
+  }
+  label,
+  output {
+    font-size: calc(1.22 * var(--rem));
+    display: block;
+    color: var(--gold);
+  }
+  input,
+  textarea {
+    scroll-margin-top: calc(6 * var(--rem));
+  }
+  #why,
+  #connect {
+    background: #241109;
+    overflow: hidden;
+  }
+  #why:before,
+  #connect:before {
+    background-position: 15% 26%;
+    background-size: auto 370%;
+    filter: none;
+    opacity: 0.55;
+    mix-blend-mode: normal;
+  }
+  #connect:before {
+    background-position: 18% 75%;
+  }
+  #why:after,
+  #connect:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, #240d0577, #210f08ee 61%);
+    z-index: -1;
+  }
+  cite {
+    margin-bottom: 2em;
+  }
+  #feast {
+    background: radial-gradient(
+        ellipse at bottom left,
+        #b07043,
+        transparent 62%
+      ),
+      linear-gradient(165deg, #1b3848, #284d60 47%, #172c39);
+  }
+  textarea {
+    font: inherit;
+    width: 100%;
+    padding: 0.85em;
+    border: 0;
+    color: var(--night);
+    background: #fff2dd;
+    resize: vertical;
+    display: block;
+    margin: 0.8em 0;
+    border-radius: 4px;
+  }
   @media (max-width: 800px) {
     section {
       grid-template-columns: 1fr;
@@ -341,6 +406,90 @@
     justify-content: center;
     text-align: center;
   }
+  .lesson {
+    padding-block: calc(5 * var(--rem)) calc(2 * var(--rem));
+    gap: 6vw;
+  }
+  .lesson h2 {
+    font-size: clamp(44px, 5.6vw, 108px);
+  }
+  .lesson h3 {
+    margin: 0.5em 0;
+    color: var(--gold);
+    font-size: clamp(32px, 3.1vw, 68px);
+    line-height: 1.04;
+  }
+  .lesson .illustration {
+    margin: 0;
+    max-width: calc(14 * var(--rem));
+  }
+  .lesson cite {
+    margin: calc(1.6 * var(--rem)) 0 0;
+  }
+  .stops {
+    display: none;
+  }
+  .pages article {
+    padding-block: calc(0.7 * var(--rem));
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 800px) {
+    .lesson {
+      align-content: center;
+      gap: calc(1 * var(--rem));
+      padding: calc(5 * var(--rem)) 7vw calc(1.25 * var(--rem));
+    }
+    .lesson h2 {
+      font-size: clamp(33px, 10vw, 62px);
+      margin: calc(0.8 * var(--rem)) 0;
+    }
+    .lesson br:not(article br) {
+      display: none;
+    }
+    .lesson .illustration {
+      height: clamp(50px, calc(12 * var(--svh)), 110px);
+      margin: auto;
+    }
+    .lesson h3 {
+      font-size: clamp(26px, 7.2vw, 38px);
+    }
+    .lesson p {
+      margin: 0.65em 0;
+    }
+    .lesson cite {
+      margin: calc(1 * var(--rem)) 0 0;
+    }
+  }
+  @media (max-height: 720px) {
+    .lesson {
+      gap: calc(0.5 * var(--rem));
+      padding-block: calc(4.5 * var(--rem)) calc(1 * var(--rem));
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .lesson .illustration {
+      height: 54px;
+    }
+    .lesson h2 {
+      margin: 0.45em 0;
+    }
+  }
+  @media (max-width: 800px) and (max-height: 650px) {
+    .lesson small,
+    #connect .illustration {
+      display: none;
+    }
+    .lesson h2 {
+      margin: 0.15em 0;
+    }
+    .lesson h3 {
+      margin: 0.25em 0;
+    }
+    #note {
+      height: 7em;
+    }
+  }
+
   @media (min-width: 48em) {
     --svh: calc((100svh - 7vh) / 100);
   }
