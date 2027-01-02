@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import CardBuilder from './CardBuilder';
 import Lesson from './Lesson';
+import { GUIDE_LINKS, GUIDE_PDF } from './odf2027Content';
 import LESSONS from './odf2027Lessons';
 import startScrollScenes from './scrollScenes';
 import './odf2027.css';
@@ -10,12 +11,14 @@ const scrollToScene = (id) =>
 
 const Odf2027Page = () => {
   const rootRef = useRef(null);
+  const guideRef = useRef(null);
   const builderRef = useRef(null);
 
   useEffect(() => startScrollScenes(rootRef.current), []);
 
   const handleJump = (id) => (event) => {
     event.preventDefault();
+    guideRef.current.close();
     scrollToScene(id);
   };
 
@@ -45,6 +48,17 @@ const Odf2027Page = () => {
         </defs>
       </svg>
       <header>
+        <button
+          id="contents"
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => guideRef.current.showModal()}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 5Q7 3 12 6Q17 3 22 5V19Q17 17 12 20Q7 17 2 19Z M12 6V20" />
+          </svg>
+          Guide
+        </button>
         <button className="start" type="button" onClick={handleStart}>
           I want to fast <span>↗</span>
         </button>
@@ -180,6 +194,32 @@ const Odf2027Page = () => {
           </section>
         </div>
       </div>
+
+      <dialog id="guide" ref={guideRef} aria-label="Guide">
+        <button
+          className="close"
+          type="button"
+          aria-label="Close guide"
+          onClick={() => guideRef.current.close()}
+        >
+          ×
+        </button>
+        <small>One Desire Fast 2027</small>
+        <nav>
+          {GUIDE_LINKS.map((link) => (
+            <a href={`#${link.id}`} onClick={handleJump(link.id)} key={link.id}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <a
+          download="odf-pre-fast.pdf"
+          href={GUIDE_PDF}
+          onClick={() => guideRef.current.close()}
+        >
+          ↓ Download pre-fast guide · PDF
+        </a>
+      </dialog>
 
       <CardBuilder dialogRef={builderRef} />
     </div>
