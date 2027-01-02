@@ -1,14 +1,18 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import CardBuilder from './CardBuilder';
 import Lesson from './Lesson';
 import LESSONS from './odf2027Lessons';
+import startScrollScenes from './scrollScenes';
 import './odf2027.css';
 
 const scrollToScene = (id) =>
   document.getElementById(id).parentElement.scrollIntoView();
 
 const Odf2027Page = () => {
+  const rootRef = useRef(null);
   const builderRef = useRef(null);
+
+  useEffect(() => startScrollScenes(rootRef.current), []);
 
   const handleJump = (id) => (event) => {
     event.preventDefault();
@@ -21,7 +25,7 @@ const Odf2027Page = () => {
   };
 
   return (
-    <div className="odf-2027">
+    <div className="odf-2027" ref={rootRef}>
       <svg className="defs" aria-hidden="true">
         <defs>
           <path
@@ -101,6 +105,48 @@ const Odf2027Page = () => {
                 What would it look like to surrender every area of your life to
                 God as this year begins?
               </p>
+            </div>
+          </section>
+        </div>
+
+        <div className="track">
+          <section id="timeline" aria-label="19 days of prayer and fasting">
+            <div className="calendar">
+              <small>January 2027 · Hong Kong</small>
+              <label htmlFor="day">19 days of prayer and fasting</label>
+              <p>
+                From sundown on Sunday 10 January to sundown on Thursday 28
+                January.
+              </p>
+              <svg viewBox="0 0 360 150" aria-hidden="true">
+                <path
+                  className="trace"
+                  d="M20 129Q180 -98 340 129"
+                  strokeDasharray="3 5"
+                />
+                <g id="sun">
+                  <circle r="14" fill="currentColor" />
+                  <circle r="20" />
+                </g>
+                <path d="M0 129H360 M50 138H310 M121 147H239" />
+              </svg>
+              <input
+                id="day"
+                type="range"
+                min="10"
+                max="28"
+                defaultValue="10"
+                aria-label="Explore a day in January"
+              />
+              <div className="dates">
+                <span>10 Jan · Kickoff</span>
+                <span>22 · ODF Encounter</span>
+                <span>28 · Break fast</span>
+              </div>
+              <output htmlFor="day" aria-live="off" />
+              <a href="#why" className="skip" onClick={handleJump('why')}>
+                Continue to fasting ↓
+              </a>
             </div>
           </section>
         </div>

@@ -1,4 +1,38 @@
 export const COVER = `${process.env.PUBLIC_URL}/images/odf-2027/cover.jpg`;
+export const READINGS = [
+  'Welcome',
+  'God is Great',
+  'God is Love',
+  'God is Holy',
+  'God is Near',
+  'God is Gracious',
+  'God is Faithful',
+  'God’s heart for Our Lives',
+  'God’s heart for Community',
+  'God’s heart for Discipleship',
+  'God’s heart for the Local Church',
+  'God’s heart for the Broken',
+  'God’s heart for Missions',
+  'Witnessing in Our Relationship',
+  'Witnessing in Our Work',
+  'Witnessing in Our Generation',
+  'Witness through Giving',
+  'Witness through Serving and Going',
+  'Look Back and Look Ahead',
+];
+
+export const WEEK_THEMES = [
+  'Head · God’s character',
+  'Heart · God’s heart',
+  'Hands · Our response',
+];
+
+export const WEEK_QUESTIONS = [
+  'What do you see in God’s character?',
+  'Who is God inviting you to love?',
+  'How will you respond to God today?',
+];
+
 export const CARD_STEPS = [
   {
     prompt: 'Expectations for ODF',
