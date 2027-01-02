@@ -1,4 +1,6 @@
 export const COVER = `${process.env.PUBLIC_URL}/images/odf-2027/cover.jpg`;
+export const GUIDE_PDF = `${process.env.PUBLIC_URL}/assets/odf-pre-fast.pdf`;
+
 export const READINGS = [
   'Welcome',
   'God is Great',
@@ -31,6 +33,16 @@ export const WEEK_QUESTIONS = [
   'What do you see in God’s character?',
   'Who is God inviting you to love?',
   'How will you respond to God today?',
+];
+
+export const GUIDE_LINKS = [
+  { id: 'welcome', label: '01　Welcome to ODF' },
+  { id: 'timeline', label: '　　19-day calendar' },
+  { id: 'why', label: '02　Why do we fast?' },
+  { id: 'fast', label: '03　How do we fast?' },
+  { id: 'feast', label: '04　How do we feast?' },
+  { id: 'connect', label: '05　Sharing with others' },
+  { id: 'ready', label: '06　Getting ready' },
 ];
 
 export const CARD_STEPS = [

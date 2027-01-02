@@ -108,6 +108,9 @@
   #back {
     border: 0;
   }
+  #contents:hover svg {
+    color: inherit;
+  }
   .start span {
     margin-left: 0.5em;
   }
@@ -361,6 +364,26 @@
     background: linear-gradient(100deg, #240d0577, #210f08ee 61%);
     z-index: -1;
   }
+  nav a {
+    border-top: 1px solid var(--line);
+  }
+  nav {
+    border-bottom: 1px solid var(--line);
+  }
+  nav a {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(1 * var(--rem));
+    padding: 1em 0;
+    font-size: 1.12em;
+    line-height: 1.3;
+    list-style: none;
+  }
+  nav a:hover {
+    color: var(--gold);
+  }
   cite {
     margin-bottom: 2em;
   }
@@ -409,6 +432,9 @@
     font-size: 28px;
     padding: 0;
     width: 44px;
+  }
+  nav {
+    margin: 2em 0;
   }
   textarea {
     font: inherit;
