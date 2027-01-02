@@ -10,6 +10,7 @@ import VisitUsPage from './discover/PlanAVisit';
 import DiscoverPage from './discover/DiscoverPage';
 import BBPage from './building-block/BBPage';
 import ShinePage from './shine/ShinePage';
+import Odf2027Page from './odf/Odf2027Page';
 import PrivateRoute from './PrivateRoute';
 import ErrorBoundary from 'components/ErrorBoundary';
 import Signup from './auth/Signup';
@@ -211,6 +212,12 @@ const MainContainer = () => {
             path="/shine-ministry"
             permissions={['public']}
             component={ShinePage}
+          />
+          <PrivateRoute
+            exact
+            path="/odf-2027"
+            permissions={['public']}
+            component={Odf2027Page}
           />
           <PrivateRoute
             exact

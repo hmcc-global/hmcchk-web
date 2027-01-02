@@ -10,6 +10,12 @@ export const seoData = {
     keywords:
       'Hong Kong church, English church in hk, English speaking church hong kong, international church',
   },
+  '/odf-2027': {
+    title: 'HMCC HK | ODF 2027: Consecrate',
+    description:
+      'One Desire Fast 2027: nineteen days of fasting and prayer as a church, 10 to 28 January. Read the guide, plan your fast and share your commitment.',
+    keywords: 'One Desire Fast, ODF 2027, fasting, prayer, Consecrate',
+  },
   '/sermons': {
     title: 'HMCC HK | Sermons',
     description:
