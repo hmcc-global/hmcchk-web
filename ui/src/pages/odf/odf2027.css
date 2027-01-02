@@ -298,6 +298,9 @@
   p {
     margin: 1em 0;
   }
+  .calendar svg {
+    overflow: visible;
+  }
   .calendar svg,
   .illustration {
     width: 100%;
@@ -326,6 +329,13 @@
   .dates,
   footer {
     justify-content: space-between;
+  }
+  .dates {
+    font-size: calc(0.8 * var(--rem));
+  }
+  output {
+    margin-top: 1em;
+    min-height: 4em;
   }
   #why,
   #connect {
@@ -513,6 +523,52 @@
     justify-content: center;
     text-align: center;
   }
+  #timeline {
+    grid-template-columns: minmax(0, calc(46 * var(--rem)));
+    justify-content: center;
+    text-align: center;
+    padding: calc(5 * var(--rem)) 6vw calc(2 * var(--rem));
+    background: radial-gradient(
+        ellipse at center bottom,
+        #a65020,
+        transparent 70%
+      ),
+      #321812;
+  }
+  #timeline:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(#14314b, #426379 65%, #b56632);
+    opacity: var(--daylight);
+  }
+  .calendar label {
+    font: 400 clamp(28px, 4vw, 64px) / 1 'Cormorant Garamond', serif;
+    margin-top: 0.3em;
+    color: var(--cream);
+  }
+  .calendar p {
+    margin: calc(0.6 * var(--rem)) 0 calc(1 * var(--rem));
+  }
+  .calendar svg {
+    height: clamp(100px, calc(26 * var(--svh)), 300px);
+    margin-bottom: 0;
+  }
+  #sun {
+    filter: drop-shadow(0 0 9px #ffb553);
+  }
+  .calendar output {
+    font-size: clamp(17px, 1.5vw, 23px);
+    min-height: 4.8em;
+    line-height: 1.4;
+    color: var(--cream);
+  }
+  .skip {
+    font-size: calc(0.9 * var(--rem));
+    color: var(--gold);
+    padding: 0.6em;
+  }
   #weeks label {
     font-size: calc(1 * var(--rem));
   }
@@ -527,6 +583,31 @@
     font: inherit;
     margin: 0.3em 0 0.8em;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .track:not(:last-child) {
+      margin-bottom: calc(-75 * var(--svh));
+    }
+    .track:not(:last-child):after {
+      content: '';
+      display: block;
+      height: calc(calc(75 * var(--svh)) + var(--travel, 0px));
+    }
+    .track section {
+      position: sticky;
+    }
+    .track section:not(#cover) {
+      mask-image: linear-gradient(transparent, black var(--edge, 0px));
+    }
+  }
+  @media (max-width: 800px) {
+    .calendar output {
+      min-height: 6em;
+    }
+    .dates {
+      font-size: calc(0.72 * var(--rem));
+    }
+  }
+
   #builder [hidden] {
     display: none;
   }
@@ -557,6 +638,38 @@
   .pages article {
     padding-block: calc(0.7 * var(--rem));
     border-top: 1px solid var(--line);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pages {
+      display: grid;
+      overflow: clip;
+    }
+    .pages article {
+      grid-area: 1/1;
+      border: none;
+      min-width: 0;
+    }
+    .stops {
+      display: flex;
+      gap: 6px;
+    }
+    .stops button {
+      flex: 1;
+      padding: 0;
+      border: 0;
+      border-bottom: 2px solid var(--line);
+      border-radius: 0;
+      font-size: calc(0.87 * var(--rem));
+      letter-spacing: 0.12em;
+      color: var(--cream);
+      background: transparent;
+    }
+    .stops button[aria-current='true'],
+    .stops button:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: linear-gradient(transparent, #ffda941c);
+    }
   }
   @media (max-width: 800px) {
     .lesson {
