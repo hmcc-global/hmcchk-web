@@ -1,0 +1,96 @@
+import './odf2027.css';
+
+const scrollToScene = (id) =>
+  document.getElementById(id).parentElement.scrollIntoView();
+
+const Odf2027Page = () => {
+  const handleJump = (id) => (event) => {
+    event.preventDefault();
+    scrollToScene(id);
+  };
+
+  return (
+    <div className="odf-2027">
+      <svg className="defs" aria-hidden="true">
+        <defs>
+          <path
+            id="star"
+            d="M0 -18 Q2 -2 13 0 Q2 2 0 18 Q-2 2 -13 0 Q-2 -2 0 -18"
+            fill="currentColor"
+            stroke="none"
+          />
+          <filter id="film">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency=".78"
+              numOctaves="3"
+              stitchTiles="stitch"
+            />
+          </filter>
+        </defs>
+      </svg>
+
+      <div className="tracks">
+        <div className="track">
+          <section id="cover">
+            <div className="montage" aria-hidden="true">
+              <div className="print worship" />
+              <div className="print guitar" />
+              <div className="print cross" />
+              <div className="print kneel" />
+              <div className="print group" />
+              <svg viewBox="-550 -265 1100 530" preserveAspectRatio="none">
+                <g transform="rotate(-12)">
+                  <ellipse rx="540" ry="192" />
+                  <use href="#star" x="382" y="-136" />
+                  <use href="#star" x="-382" y="136" />
+                </g>
+              </svg>
+            </div>
+            <h1>
+              <small>One Desire Fast 2027</small>Consecrate
+            </h1>
+            <p className="tag">Here to witness: Fasting</p>
+            <a
+              className="scroll"
+              href="#welcome"
+              onClick={handleJump('welcome')}
+            >
+              10 – 28 January 2027 <span>Scroll to explore</span>
+              <svg viewBox="0 0 20 36" aria-hidden="true">
+                <path d="M10 0V34 M3 26L10 34L17 26" />
+              </svg>
+            </a>
+          </section>
+        </div>
+
+        <div className="track">
+          <section id="welcome">
+            <div>
+              <small>01 &nbsp; / &nbsp; One Desire Fast</small>
+              <h2>
+                Welcome to <em>ODF 2027</em>
+              </h2>
+              <p>
+                At the start of the year, our church fasts together for
+                ourselves, for our church and for the direction God is leading
+                us in together.
+              </p>
+              <p>
+                Our theme this year is <strong>Consecrate</strong>. To
+                consecrate means to set ourselves apart and intentionally
+                dedicate ourselves to God’s purposes.
+              </p>
+              <p>
+                What would it look like to surrender every area of your life to
+                God as this year begins?
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Odf2027Page;
