@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import CardBuilder from './CardBuilder';
 import Lesson from './Lesson';
 import LESSONS from './odf2027Lessons';
 import './odf2027.css';
@@ -6,9 +8,16 @@ const scrollToScene = (id) =>
   document.getElementById(id).parentElement.scrollIntoView();
 
 const Odf2027Page = () => {
+  const builderRef = useRef(null);
+
   const handleJump = (id) => (event) => {
     event.preventDefault();
     scrollToScene(id);
+  };
+
+  const handleStart = () => {
+    builderRef.current.showModal();
+    builderRef.current.querySelector('#prompt').focus({ preventScroll: true });
   };
 
   return (
@@ -31,6 +40,11 @@ const Odf2027Page = () => {
           </filter>
         </defs>
       </svg>
+      <header>
+        <button className="start" type="button" onClick={handleStart}>
+          I want to fast <span>↗</span>
+        </button>
+      </header>
 
       <div className="tracks">
         <div className="track">
@@ -94,7 +108,34 @@ const Odf2027Page = () => {
         {LESSONS.map((lesson) => (
           <Lesson lesson={lesson} key={lesson.id} />
         ))}
+
+        <div className="track">
+          <section id="ready">
+            <div>
+              <svg viewBox="-20 -20 40 40" aria-hidden="true">
+                <use href="#star" />
+              </svg>
+              <small>
+                One Desire Fast &nbsp; · &nbsp; 10 – 28 January 2027
+              </small>
+              <h2>
+                Getting <em>ready</em>
+              </h2>
+              <p>How do you expect God to work throughout ODF?</p>
+              <p>
+                Make a personal card with your expectations, what you’ll fast
+                from and what you’ll feast on. Participation is voluntary. Your
+                answers stay on this page until you reload or leave.
+              </p>
+              <button className="start" type="button" onClick={handleStart}>
+                I want to fast &nbsp; ↗
+              </button>
+            </div>
+          </section>
+        </div>
       </div>
+
+      <CardBuilder dialogRef={builderRef} />
     </div>
   );
 };

@@ -7,6 +7,9 @@
 #main-container:has(.odf-2027) {
   scroll-behavior: smooth;
 }
+#main-container:has(.odf-2027 dialog[open]) {
+  overflow: hidden;
+}
 @media (prefers-reduced-motion: reduce) {
   #main-container:has(.odf-2027) {
     scroll-behavior: auto;
@@ -77,6 +80,36 @@
   :focus-visible {
     outline: 3px solid #ffa444;
     outline-offset: 4px;
+  }
+  header,
+  #contents,
+  footer,
+  .dates {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+  }
+  header {
+    position: fixed;
+    inset: var(--nav) 0 auto;
+    justify-content: flex-end;
+    z-index: 4;
+    padding: calc(1.4 * var(--rem)) 4vw;
+    font-size: 15px;
+    transition: background 0.3s;
+  }
+  header.solid {
+    background: #21100be8;
+    backdrop-filter: blur(14px);
+    padding-block: calc(0.65 * var(--rem));
+  }
+  #contents,
+  .close,
+  #back {
+    border: 0;
+  }
+  .start span {
+    margin-left: 0.5em;
   }
   section {
     min-height: calc(100 * var(--svh));
@@ -283,6 +316,17 @@
   textarea {
     scroll-margin-top: calc(6 * var(--rem));
   }
+  input {
+    width: 100%;
+    accent-color: var(--gold);
+    height: 36px;
+    cursor: pointer;
+    margin: 0;
+  }
+  .dates,
+  footer {
+    justify-content: space-between;
+  }
   #why,
   #connect {
     background: #241109;
@@ -318,6 +362,44 @@
       ),
       linear-gradient(165deg, #1b3848, #284d60 47%, #172c39);
   }
+  #ready {
+    background: radial-gradient(ellipse at top, #99512a, #291209 85%);
+    padding-inline: 6vw;
+  }
+  #ready svg {
+    margin: 0 auto 2em;
+    width: 3em;
+  }
+  #ready p {
+    max-width: 34em;
+    margin-inline: auto;
+  }
+  #ready .start {
+    margin-top: 1em;
+    background: var(--gold);
+    color: var(--night);
+  }
+  dialog {
+    border: 1px solid var(--line);
+    background: linear-gradient(145deg, #653117, #28140e);
+    color: inherit;
+    padding: clamp(22px, 4vw, 56px);
+    width: min(94vw, 620px);
+    max-height: 94dvh;
+    font-size: 16px;
+  }
+  dialog::backdrop {
+    background: #150903d9;
+    backdrop-filter: blur(9px);
+  }
+  .close {
+    position: absolute;
+    right: 8px;
+    top: 5px;
+    font-size: 28px;
+    padding: 0;
+    width: 44px;
+  }
   textarea {
     font: inherit;
     width: 100%;
@@ -329,6 +411,26 @@
     display: block;
     margin: 0.8em 0;
     border-radius: 4px;
+  }
+  #counter,
+  .privacy,
+  #status {
+    font-size: 0.87em;
+  }
+  #counter {
+    text-align: right;
+  }
+  #result {
+    width: 100%;
+    max-height: 53dvh;
+    object-fit: contain;
+  }
+  #prompt:focus {
+    outline: none;
+  }
+  #builder:has(img:not([hidden])) h3 {
+    margin: 0.4em 0;
+    font-size: 30px;
   }
   @media (max-width: 800px) {
     section {
@@ -401,11 +503,34 @@
       font-size: min(13vw, calc(19 * var(--svh)));
     }
   }
+  @media (prefers-reduced-motion: reduce) {
+    header {
+      transition: none;
+    }
+  }
   #welcome {
     grid-template-columns: minmax(0, 42em);
     justify-content: center;
     text-align: center;
   }
+  #weeks label {
+    font-size: calc(1 * var(--rem));
+  }
+  #weeks input {
+    cursor: text;
+    color: var(--night);
+    background: #fff2dd;
+    border: 0;
+    border-radius: 4px;
+    padding: 0.7em;
+    height: 44px;
+    font: inherit;
+    margin: 0.3em 0 0.8em;
+  }
+  #builder [hidden] {
+    display: none;
+  }
+
   .lesson {
     padding-block: calc(5 * var(--rem)) calc(2 * var(--rem));
     gap: 6vw;
